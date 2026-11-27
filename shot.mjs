@@ -127,7 +127,7 @@ for (const s of SHOTS) {
   // fresh load so every shot starts from the board's default state.
   await send("Page.reload", { ignoreCache: true });
   await waitFor(() => ev(`document.readyState === 'complete' ? 'ok' : ''`), 30000, "page reload");
-  await waitFor(() => ev(`document.querySelectorAll('.card').length > 0 ? 'ok' : ''`), 30000, "deal cards");
+  await waitFor(() => ev(`document.querySelectorAll('.card, .detail').length > 0 ? 'ok' : ''`), 30000, "deal cards");
   await sleep(1200);
   if (s.setup) {
     await ev(s.setup);

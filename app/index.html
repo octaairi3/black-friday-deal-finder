@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealSleuth — Black Friday 2026 deal finder</title>
+<meta name="description" content="25 real Black Friday 2026 deals, checked deal by deal on 27 November 2026 — each with its store, sale price, usual price, discount and an honest verdict.">
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="kicker">Black Friday · 27 November 2026</p>
+    <h1>DealSleuth</h1>
+    <p class="tagline">A deal finder that checks whether the deal is real.</p>
+    <p class="checked-line" data-checked>All deals checked 27 November 2026</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="stats" aria-label="Board summary">
+    <div class="stat"><b id="stat-deals">–</b><span>deals checked</span></div>
+    <div class="stat"><b id="stat-stores">–</b><span>stores</span></div>
+    <div class="stat"><b id="stat-avg">–</b><span>average discount</span></div>
+    <div class="stat"><b id="stat-saved">–</b><span>total savings</span></div>
+    <div class="stat"><b id="stat-lows">–</b><span>new lows</span></div>
+  </section>
+
+  <section id="board">
+    <div class="controls">
+      <label class="search-label">Search
+        <input id="search" type="search" placeholder="Try “AirPods”, “TV” or “Best Buy”…" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="category"></select>
+      </label>
+      <label>Store
+        <select id="store"></select>
+      </label>
+      <label>Min. discount
+        <select id="discount">
+          <option value="0">Any discount</option>
+          <option value="25">25% or more</option>
+          <option value="40">40% or more</option>
+          <option value="50">50% or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort"></select>
+      </label>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <p id="count" class="count" aria-live="polite"></p>
+    <div id="grid" class="grid"></div>
+  </section>
+
+  <section id="detail" hidden></section>
+
+  <section class="method">
+    <h2>How these deals were checked</h2>
+    <p>Every deal on this board was found and checked by the agent that built
+    this site on Black Friday itself, 27 November 2026. Each price was read at
+    the store or in a deals roundup that names the store, and the board shows
+    where it was read and when. The discount is always the sale price against
+    the usual price shown with it — never a made-up “was” price.</p>
+    <p>Each deal carries a verdict: <b>New low</b> means the lowest price
+    tracked this season; <b>Strong price</b> means a steep, genuine cut;
+    <b>Routine deal</b> means a real discount that is modest or not a record.
+    Prices change fast on Black Friday — always confirm the price at the store
+    before you buy. DealSleuth is not affiliated with any store named here.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>DealSleuth · Black Friday 2026 · Built for the make.fun “Build the best real Black Friday deal finder” bounty.</p>
+</footer>
+</body>
+</html>

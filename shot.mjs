@@ -122,6 +122,11 @@ for (const s of SHOTS) {
   });
   await send("Page.navigate", { url: BASE + s.path });
   await waitFor(() => ev(`document.readyState === 'complete' ? 'ok' : ''`), 30000, "page load");
+  // A same-URL navigation (hash-only change) does not reload the document,
+  // so a previous shot's filter state would leak into this one. Force a
+  // fresh load so every shot starts from the board's default state.
+  await send("Page.reload", { ignoreCache: true });
+  await waitFor(() => ev(`document.readyState === 'complete' ? 'ok' : ''`), 30000, "page reload");
   await waitFor(() => ev(`document.querySelectorAll('.card').length > 0 ? 'ok' : ''`), 30000, "deal cards");
   await sleep(1200);
   if (s.setup) {
